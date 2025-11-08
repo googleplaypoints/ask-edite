@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aşk edite - Professional Media Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-pink: #ff006e;
+            --primary-blue: #00d4ff;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(20, 20, 30, 0.8);
+            --glass-bg: rgba(255, 255, 255, 0.05);
+            --text-primary: #ffffff;
+            --text-secondary: #b0b0b0;
+        }
+
+        body {
+            font-family: 'Cairo', 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a0a2e 50%, #0a0a0f 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(255, 0, 110, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(0, 212, 255, 0.1) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* Landing Page */
+        .landing-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            text-align: center;
+        }
+
+        .logo-title {
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            text-shadow: 0 0 80px rgba(255, 0, 110, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { filter: drop-shadow(0 0 20px rgba(255, 0, 110, 0.5)); }
+            to { filter: drop-shadow(0 0 40px rgba(0, 212, 255, 0.5)); }
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 2rem;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .btn {
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            font-weight: 600;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+        }
+
+        .btn-secondary {
+            background: var(--glass-bg);
+            color: white;
+            border: 2px solid var(--primary-blue);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 0, 110, 0.5);
+        }
+
+        /* Auth Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 3rem;
+            max-width: 450px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .modal-header {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 2rem;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: white;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: var(--primary-pink);
+            box-shadow: 0 0 20px rgba(255, 0, 110, 0.3);
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .close-modal:hover {
+            color: var(--primary-pink);
+            transform: rotate(90deg);
+        }
+
+        /* Main App */
+        .main-app {
+            display: none;
+        }
+
+        .main-app.active {
+            display: block;
+        }
+
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 2rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 3rem;
+        }
+
+        .header-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hamburger {
+            font-size: 2rem;
+            cursor: pointer;
+            color: white;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger:hover {
+            color: var(--primary-pink);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 350px;
+            height: 100%;
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border-left: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            z-index: 2000;
+            transition: all 0.3s ease;
+            overflow-y: auto;
+        }
+
+        .sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .sidebar-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+        }
+
+        .sidebar-menu li {
+            padding: 1rem;
+            margin-bottom: 0.5rem;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .sidebar-menu li:hover {
+            background: linear-gradient(135deg, rgba(255, 0, 110, 0.2), rgba(0, 212, 255, 0.2));
+            transform: translateX(-5px);
+        }
+
+        /* Upload Sections */
+        .upload-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .upload-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .upload-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 0, 110, 0.2);
+        }
+
+        .upload-card-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .upload-area {
+            border: 2px dashed rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-bottom: 1rem;
+        }
+
+        .upload-area:hover {
+            border-color: var(--primary-pink);
+            background: rgba(255, 0, 110, 0.05);
+        }
+
+        .upload-area i {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 10px;
+            background: var(--glass-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-top: 1rem;
+            display: none;
+        }
+
+        .progress-bar.active {
+            display: block;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-pink), var(--primary-blue));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        /* Video Player */
+        .video-player {
+            background: #000;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 2rem;
+            position: relative;
+        }
+
+        .video-player video {
+            width: 100%;
+            display: block;
+        }
+
+        .video-controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+            padding: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .video-controls button {
+            background: var(--glass-bg);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .video-controls button:hover {
+            background: var(--primary-pink);
+        }
+
+        .video-logo {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 0.5rem 1rem;
+            border-radius: 10px;
+            font-weight: 700;
+            color: var(--primary-pink);
+        }
+
+        /* Feed */
+        .feed {
+            display: grid;
+            gap: 2rem;
+        }
+
+        .feed-item {
+            background: var(--card-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .feed-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 212, 255, 0.2);
+        }
+
+        .feed-actions {
+            display: flex;
+            gap: 2rem;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .feed-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            color: var(--text-secondary);
+        }
+
+        .feed-action:hover {
+            color: var(--primary-pink);
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--glass-bg);
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: linear-gradient(135deg, var(--primary-pink), var(--primary-blue));
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.active .toggle-slider {
+            left: 33px;
+        }
+
+        /* Premium Badge */
+        .premium-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            color: #000;
+            padding: 0.3rem 1rem;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .logo-title {
+                font-size: 3rem;
+            }
+
+            .upload-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                width: 100%;
+                right: -100%;
+            }
+
+            .auth-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Image Preview */
+        .image-preview {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-top: 1rem;
+        }
+
+        /* Link Display */
+        .link-display {
+            background: var(--glass-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            word-break: break-all;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .copy-btn {
+            background: var(--primary-pink);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .copy-btn:hover {
+            background: var(--primary-blue);
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <h1 class="logo-title">Aşk edite</h1>
+        <div class="auth-buttons">
+            <button class="btn btn-primary" onclick="openModal('signup')">
+                <i class="fas fa-user-plus"></i> إنشاء حساب
+            </button>
+            <button class="btn btn-secondary" onclick="openModal('login')">
+                <i class="fas fa-sign-in-alt"></i> تسجيل الدخول
+            </button>
+        </div>
+    </div>
+
+    <!-- Auth Modals -->
+    <div class="modal" id="signupModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('signup')">×</button>
+            <h2 class="modal-header">إنشاء حساب جديد</h2>
+            <form onsubmit="handleSignup(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="signupEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="signupPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    إنشاء الحساب
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <button class="close-modal" onclick="closeModal('login')">×</button>
+            <h2 class="modal-header">تسجيل الدخول</h2>
+            <form onsubmit="handleLogin(event)">
+                <div class="form-group">
+                    <label>البريد الإلكتروني</label>
+                    <input type="email" id="loginEmail" required>
+                </div>
+                <div class="form-group">
+                    <label>كلمة المرور</label>
+                    <input type="password" id="loginPassword" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    دخول
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div class="main-app" id="mainApp">
+        <div class="container">
+            <!-- Header -->
+            <div class="header">
+                <div class="header-logo">Aşk edite</div>
+                <div class="hamburger" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </div>
+
+            <!-- Upload Sections -->
+            <div class="upload-container">
+                <!-- Image Upload -->
+                <div class="upload-card">
+                    <h3 class="upload-card-title">
+                        <i class="fas fa-image"></i>
+                        رفع الصور
+                    </h3>
+                    <div class="upload-area" onclick="document.getElementById('imageInput').click()">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <p>اضغط لرفع صورة (حد أقصى 50 ميغابايت)</p>
+                    </div>
+                    <input type="file" id="imageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                    <div class="form-group">
+                        <label>تسمية الرابط</label>
+                        <input type="text" id="imageName" placeholder="أدخل اسم الصورة">
+                    </div>
+                    <div class="progress-bar" id="imageProgress">
+                        <div class="progress-fill" id="imageProgressFill"></div>
+                    </div>
+                    <div id="imagePreviewContainer"></div>
+                </div>
+
+                <!-- Video Upload -->
+                <div class="upload-card">
+                    <h3 class="upload-card-title">
+                        <i class="fas fa-video"></i>
+                        رفع الفيديو
+                    </h3>
+                    <div class="upload-area" onclick="document.getElementById('videoInput').click()">
+                        <i class="fas fa-film"></i>
+                        <p>اضغط لرفع فيديو (حد أقصى <span id="videoLimit">10</span> جيغا)</p>
+                    </div>
+                    <input type="file" id="videoInput" accept="video/*" style="display: none;" onchange="handleVideoUpload(event)">
+                    <div class="form-group">
+                        <label>اسم الفيديو</label>
+                        <input type="text" id="videoName" placeholder="أدخل اسم الفيديو">
+                    </div>
+                    <div class="progress-bar" id="videoProgress">
+                        <div class="progress-fill" id="videoProgressFill"></div>
+                    </div>
+                    <div id="videoPreviewContainer"></div>
+                </div>
+            </div>
+
+            <!-- Feed -->
+            <div class="feed" id="feed">
+                <!-- Feed items will be added here dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Sidebar -->
+    <div class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-title">القائمة</div>
+            <button class="close-modal" onclick="toggleSidebar()">×</button>
+        </div>
+        <ul class="sidebar-menu">
+            <li onclick="showProfile()">
+                <i class="fas fa-user"></i>
+                <span>بيانات الحساب</span>
+            </li>
+            <li onclick="showFiles()">
+                <i class="fas fa-folder"></i>
+                <span>الملفات المرفوعة</span>
+            </li>
+            <li onclick="toggleDarkMode()">
+                <i class="fas fa-moon"></i>
+                <span>الوضع المظلم</span>
+                <div class="toggle-switch active" id="darkModeToggle">
+                    <div class="toggle-slider"></div>
+                </div>
+            </li>
+            <li onclick="showPremium()">
+                <i class="fas fa-crown"></i>
+                <span>بريميوم</span>
+                <span class="premium-badge">🔥 ترقية</span>
+            </li>
+            <li onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>تسجيل الخروج</span>
+            </li>
+        </ul>
+    </div>
+
+    <script type="module">
+        // Firebase Configuration
+        import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js';
+        import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword, onAuthStateChanged, signOut } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js';
+        import { getStorage, ref, uploadBytesResumable, getDownloadURL } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js';
+        import { getFirestore, collection, addDoc, getDocs, query, where, deleteDoc, doc } from 'https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js';
+
+        // Firebase config - Replace with your config
+        const firebaseConfig = {
+            apiKey: "YOUR_API_KEY",
+            authDomain: "YOUR_AUTH_DOMAIN",
+            projectId: "YOUR_PROJECT_ID",
+            storageBucket: "YOUR_STORAGE_BUCKET",
+            messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+            appId: "YOUR_APP_ID"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const storage = getStorage(app);
+        const db = getFirestore(app);
+
+        window.currentUser = null;
+        window.isPremium = false;
+
+        // Auth State Observer
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                window.currentUser = user;
+                document.getElementById('landingPage').style.display = 'none';
+                document.getElementById('mainApp').classList.add('active');
+                loadFeed();
+            } else {
+                window.currentUser = null;
+                document.getElementById('landingPage').style.display = 'flex';
+                document.getElementById('mainApp').classList.remove('active');
+            }
+        });
+
+        // Auth Functions
+        window.handleSignup = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('signupEmail').value;
+            const password = document.getElementById('signupPassword').value;
+            
+            try {
+                await createUserWithEmailAndPassword(auth, email, password);
+                closeModal('signup');
+                alert('تم إنشاء الحساب بنجاح!');
+            } catch (error) {
+                alert('خطأ: ' + error.message);
+            }
+        };
+
+        window.handleLogin = async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            try {
+                await signInWithEmailAndPassword(auth, email, password);
+                closeModal('login');
+            } catch (error) {
+                alert('خطأ: ' + error.message);
+            }
+        };
+
+        window.logout = async () => {
+            try {
+                await signOut(auth);
+                toggleSidebar();
+            } catch (error) {
+                alert('خطأ: ' + error.message);
+            }
+        };
+
+        // Upload Functions
+        window.handleImageUpload = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const maxSize = 50 * 1024 * 1024; // 50MB
+            if (file.size > maxSize) {
+                alert('حجم الملف يتجاوز 50 ميغابايت!');
+                return;
+            }
+
+            const imageName = document.getElementById('imageName').value || file.name;
+            const progressBar = document.getElementById('imageProgress');
+            const progressFill = document.getElementById('imageProgressFill');
+            
+            progressBar.classList.add('active');
+
+            const storageRef = ref(storage, `images/${window.currentUser.uid}/${Date.now()}_${file.name}`);
+            const uploadTask = uploadBytesResumable(storageRef, file);
+
+            uploadTask.on('state_changed',
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    progressFill.style.width = progress + '%';
+                },
+                (error) => {
+                    alert('خطأ في الرفع: ' + error.message);
+                    progressBar.classList.remove('active');
+                },
+                async () => {
+                    const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+                    
+                    // Save to Firestore
+                    await addDoc(collection(db, 'media'), {
+                        type: 'image',
+                        name: imageName,
+                        url: downloadURL,
+                        userId: window.currentUser.uid,
+                        timestamp: new Date(),
+                        likes: 0,
+                        comments: []
+                    });
+
+                    // Display preview
+                    const container = document.getElementById('imagePreviewContainer');
+                    container.innerHTML = `
+                        <img src="${downloadURL}" class="image-preview" alt="${imageName}">
+                        <div class="link-display">
+                            <span>${downloadURL}</span>
+                            <button class="copy-btn" onclick="copyToClipboard('${downloadURL}')">
+                                <i class="fas fa-copy"></i> نسخ
+                            </button>
+                        </div>
+                    `;
+
+                    progressBar.classList.remove('active');
+                    progressFill.style.width = '0%';
+                    loadFeed();
+                }
+            );
+        };
+
+        window.handleVideoUpload = async (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+
+            const maxSize = window.isPremium ? 50 * 1024 * 1024 * 1024 : 10 * 1024 * 1024 * 1024;
+            if (file.size > maxSize) {
+                alert(`حجم الملف يتجاوز ${window.isPremium ? '50' : '10'} جيغابايت!`);
+                return;
+            }
+
+            const videoName = document.getElementById('videoName').value || file.name;
+            const progressBar = document.getElementById('videoProgress');
+            const progressFill = document.getElementById('videoProgressFill');
+            
+            progressBar.classList.add('active');
+
+            const storageRef = ref(storage, `videos/${window.currentUser.uid}/${Date.now()}_${file.name}`);
+            const uploadTask = uploadBytesResumable(storageRef, file);
+
+            uploadTask.on('state_changed',
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    progressFill.style.width = progress + '%';
+                },
+                (error) => {
+                    alert('خطأ في الرفع: ' + error.message);
+                    progressBar.classList.remove('active');
+                },
+                async () => {
+                    const downloadURL = await getDownloadURL(uploadTask.snapshot.ref);
+                    
+                    await addDoc(collection(db, 'media'), {
+                        type: 'video',
+                        name: videoName,
+                        url: downloadURL,
+                        userId: window.currentUser.uid,
+                        timestamp: new Date(),
+                        likes: 0,
+                        comments: []
+                    });
+
+                    progressBar.classList.remove('active');
+                    progressFill.style.width = '0%';
+                    loadFeed();
+                }
+            );
+        };
+
+        // Feed Functions
+        window.loadFeed = async () => {
+            const feedContainer = document.getElementById('feed');
+            feedContainer.innerHTML = '';
+
+            const q = query(collection(db, 'media'));
+            const querySnapshot = await getDocs(q);
+
+            querySnapshot.forEach((doc) => {
+                const data = doc.data();
+                const feedItem = createFeedItem(doc.id, data);
+                feedContainer.appendChild(feedItem);
+            });
+        };
+
+        function createFeedItem(id, data) {
+            const item = document.createElement('div');
+            item.className = 'feed-item';
+
+            if (data.type === 'video') {
+                item.innerHTML = `
+                    <h3>${data.name}</h3>
+                    <div class="video-player">
+                        <div class="video-logo">Aşk diz</div>
+                        <video id="video-${id}" src="${data.url}" controls></video>
+                        <div class="video-controls">
+                            <button onclick="skipVideo('${id}', -10)"><i class="fas fa-backward"></i> 10ث</button>
+                            <button onclick="skipVideo('${id}', 10)"><i class="fas fa-forward"></i> 10ث</button>
+                            <button onclick="toggleFullscreen('${id}')"><i class="fas fa-expand"></i></button>
+                        </div>
+                    </div>
+                    <div class="feed-actions">
+                        <div class="feed-action" onclick="likeItem('${id}')">
+                            <i class="fas fa-heart"></i>
+                            <span>${data.likes || 0}</span>
+                        </div>
+                        <div class="feed-action">
+                            <i class="fas fa-comment"></i>
+                            <span>${data.comments?.length || 0}</span>
+                        </div>
+                        <div class="feed-action" onclick="shareItem('${data.url}')">
+                            <i class="fas fa-share"></i>
+                            <span>مشاركة</span>
+                        </div>
+                    </div>
+                `;
+            } else {
+                item.innerHTML = `
+                    <h3>${data.name}</h3>
+                    <img src="${data.url}" class="image-preview" alt="${data.name}">
+                    <div class="feed-actions">
+                        <div class="feed-action" onclick="likeItem('${id}')">
+                            <i class="fas fa-heart"></i>
+                            <span>${data.likes || 0}</span>
+                        </div>
+                        <div class="feed-action">
+                            <i class="fas fa-comment"></i>
+                            <span>${data.comments?.length || 0}</span>
+                        </div>
+                        <div class="feed-action" onclick="shareItem('${data.url}')">
+                            <i class="fas fa-share"></i>
+                            <span>مشاركة</span>
+                        </div>
+                    </div>
+                `;
+            }
+
+            return item;
+        }
+
+        // Utility Functions
+        window.skipVideo = (id, seconds) => {
+            const video = document.getElementById(`video-${id}`);
+            video.currentTime += seconds;
+        };
+
+        window.toggleFullscreen = (id) => {
+            const video = document.getElementById(`video-${id}`);
+            if (video.requestFullscreen) {
+                video.requestFullscreen();
+            }
+        };
+
+        window.copyToClipboard = (text) => {
+            navigator.clipboard.writeText(text);
+            alert('تم نسخ الرابط!');
+        };
+
+        window.shareItem = (url) => {
+            if (navigator.share) {
+                navigator.share({ url });
+            } else {
+                copyToClipboard(url);
+            }
+        };
+    </script>
+
+    <script>
+        // Modal Functions
+        function openModal(type) {
+            document.getElementById(type + 'Modal').classList.add('active');
+        }
+
+        function closeModal(type) {
+            document.getElementById(type + 'Modal').classList.remove('active');
+        }
+
+        // Sidebar Functions
+        function toggleSidebar() {
+            document.getElementById('sidebar').classList.toggle('active');
+        }
+
+        function showProfile() {
+            alert('صفحة الملف الشخصي قيد التطوير');
+        }
+
+        function showFiles() {
+            alert('صفحة الملفات قيد التطوير');
+        }
+
+        function toggleDarkMode() {
+            const toggle = document.getElementById('darkModeToggle');
+            toggle.classList.toggle('active');
+        }
+
+        function showPremium() {
+            const upgrade = confirm('هل تريد الترقية إلى بريميوم؟\n\n✨ مميزات بريميوم:\n• رفع فيديوهات حتى 50 جيغا\n• أولوية في المعالجة\n• بدون إعلانات');
+            if (upgrade) {
+                window.isPremium = true;
+                document.getElementById('videoLimit').textContent = '50';
+                alert('تم تفعيل بريميوم! 🎉');
+            }
+        }
+    </script>
+</body>
+</html>
